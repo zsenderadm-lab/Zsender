@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zsender - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { overflow: hidden; font-family: 'Montserrat', sans-serif; }
+        
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background: #02040A;
+            position: relative;
+            overflow: hidden;
+            color: #F0F0F0;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+        }
+
+        /* Background Grid */
+        .bg-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 176, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 176, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0;
+        }
+
+        /* Header */
+        .header {
+            z-index: 10;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid rgba(0, 176, 255, 0.3);
+            padding-bottom: 15px;
+        }
+
+        .header h2 {
+            font-size: 36px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #F0F0F0;
+        }
+
+        .header span {
+            color: #00C853;
+        }
+
+        .status-badge {
+            background: rgba(0, 200, 83, 0.1);
+            border: 1px solid #00C853;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #00C853;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #00C853;
+            border-radius: 50%;
+            box-shadow: 0 0 5px #00C853;
+        }
+
+        /* Dashboard Grid */
+        .dash-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr 320px;
+            gap: 20px;
+            z-index: 10;
+            height: 100%;
+        }
+
+        /* Panels */
+        .panel {
+            background: rgba(2, 4, 10, 0.6);
+            border: 1px solid rgba(0, 176, 255, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-title {
+            font-size: 16px;
+            color: #00B0FF;
+            margin-bottom: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Metric Cards (Left Panel) */
+        .metric-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 3px solid #00C853;
+        }
+
+        .metric-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #F0F0F0;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        /* Center Visualization (Flow) */
+        .flow-container {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .flow-node {
+            width: 120px;
+            padding: 15px;
+            background: rgba(0, 176, 255, 0.1);
+            border: 1px solid #00B0FF;
+            text-align: center;
+            color: #fff;
+            font-size: 14px;
+            position: absolute;
+            box-shadow: 0 0 15px rgba(0, 176, 255, 0.1);
+        }
+
+        .node-1 { top: 50px; left: 50%; transform: translateX(-50%); }
+        .node-2 { top: 200px; left: 30%; }
+        .node-3 { top: 200px; right: 30%; border-color: #00C853; background: rgba(0, 200, 83, 0.1); }
+        .node-4 { bottom: 50px; left: 50%; transform: translateX(-50%); }
+
+        /* Connecting Lines (CSS) */
+        .line {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.2);
+            z-index: -1;
+        }
+        .l1 { width: 2px; height: 80px; top: 110px; left: 50%; } /* Top to split */
+        .l2 { width: 200px; height: 2px; top: 190px; left: 50%; transform: translateX(-50%); } /* Horizontal split */
+        .l3 { width: 2px; height: 30px; top: 190px; left: 38%; } /* Down to left */
+        .l4 { width: 2px; height: 30px; top: 190px; right: 38%; } /* Down to right */
+
+        /* Right Panel (Chart) */
+        .chart-container {
+            position: relative;
+            height: 200px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 13px;
+            color: #ccc;
+        }
+
+        .list-item span:last-child {
+            color: #1DE9B6;
+            font-weight: 600;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="bg-grid"></div>
+
+        <div class="header">
+            <h2>Visão 360° <span>Dashboard</span></h2>
+            <div class="status-badge">
+                <div class="status-dot"></div>
+                SISTEMA ONLINE
+            </div>
+        </div>
+
+        <div class="dash-grid">
+            <!-- Left Panel: Metrics -->
+            <div class="panel">
+                <div class="panel-title"><i class="fas fa-bolt"></i> Performance</div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">12,450</div>
+                    <div class="metric-label">Mensagens Hoje</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-value">99.8%</div>
+                    <div class="metric-label">Taxa de Entrega</div>
+                </div>
+
+                <div class="metric-card" style="border-color: #00B0FF;">
+                    <div class="metric-value">0.8s</div>
+                    <div class="metric-label">Tempo de Resposta</div>
+                </div>
+            </div>
+
+            <!-- Center Panel: Workflow Visualization -->
+            <div class="panel">
+                <div class="panel-title"><i class="fas fa-project-diagram"></i> Fluxo Ativo</div>
+                <div class="flow-container">
+                    <div class="line l1"></div>
+                    <div class="line l2"></div>
+                    <div class="line l3"></div>
+                    <div class="line l4"></div>
+
+                    <div class="flow-node node-1"><i class="fas fa-users"></i><br>Entrada</div>
+                    <div class="flow-node node-2"><i class="fas fa-robot"></i><br>Triagem IA</div>
+                    <div class="flow-node node-3"><i class="fas fa-check-circle"></i><br>Resolução</div>
+                    <div class="flow-node node-4"><i class="fas fa-database"></i><br>CRM Save</div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Analytics -->
+            <div class="panel">
+                <div class="panel-title"><i class="fas fa-chart-line"></i> Tendências</div>
+                
+                <div class="chart-container">
+                    <canvas id="trendChart"></canvas>
+                </div>
+
+                <div class="panel-title" style="margin-top: 20px; font-size: 14px;">Top Canais</div>
+                <div class="list-item">
+                    <span>WhatsApp API</span>
+                    <span>85%</span>
+                </div>
+                <div class="list-item">
+                    <span>Web Chat</span>
+                    <span>10%</span>
+                </div>
+                <div class="list-item">
+                    <span>Instagram</span>
+                    <span>5%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('trendChart').getContext('2d');
+        const gradient = ctx.createLinearGradient(0, 0, 0, 200);
+        gradient.addColorStop(0, 'rgba(0, 200, 83, 0.5)');
+        gradient.addColorStop(1, 'rgba(0, 200, 83, 0.0)');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['08:00', '10:00', '12:00', '14:00', '16:00', '18:00'],
+                datasets: [{
+                    label: 'Volume',
+                    data: [120, 190, 300, 250, 400, 350],
+                    borderColor: '#00C853',
+                    backgroundColor: gradient,
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { display: true, grid: { display: false }, ticks: { color: '#666', font: { size: 10 } } },
+                    y: { display: false, grid: { display: false } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

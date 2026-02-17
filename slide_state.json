@@ -1,0 +1,156 @@
+{
+  "project_info": {
+    "title": "Zsender: Automação Inteligente para WhatsApp",
+    "created": 1771334379.9221988,
+    "last_updated": 1771334550.0884972,
+    "total_slides": 12
+  },
+  "slides": [
+    {
+      "id": "slide_1_capa",
+      "state": "edited",
+      "pageNum": 1
+    },
+    {
+      "id": "slide_2_desafio",
+      "state": "edited",
+      "pageNum": 2
+    },
+    {
+      "id": "slide_3_solucao",
+      "state": "edited",
+      "pageNum": 3
+    },
+    {
+      "id": "slide_4_interacao",
+      "state": "edited",
+      "pageNum": 4
+    },
+    {
+      "id": "slide_5_fluxos",
+      "state": "edited",
+      "pageNum": 5
+    },
+    {
+      "id": "slide_6_respostas",
+      "state": "edited",
+      "pageNum": 6
+    },
+    {
+      "id": "slide_7_dashboard",
+      "state": "edited",
+      "pageNum": 7
+    },
+    {
+      "id": "slide_8_beneficios",
+      "state": "edited",
+      "pageNum": 8
+    },
+    {
+      "id": "slide_9_tecnologia",
+      "state": "edited",
+      "pageNum": 9
+    },
+    {
+      "id": "slide_10_casos_uso",
+      "state": "edited",
+      "pageNum": 10
+    },
+    {
+      "id": "slide_11_implementacao",
+      "state": "edited",
+      "pageNum": 11
+    },
+    {
+      "id": "slide_12_futuro",
+      "state": "edited",
+      "pageNum": 12
+    }
+  ],
+  "outline": [
+    {
+      "id": "slide_1_capa",
+      "title": "Zsender: Automação Inteligente para WhatsApp",
+      "summary": "Capa da apresentação com título e subtítulo, destacando a marca Zsender com efeitos visuais futuristas.",
+      "image_plan": "/home/ubuntu/upload/ChatGPTImage16defev.de2026,16_31_49.png - The image perfectly matches the description of the Zsender logo with neon effects and a futuristic dark background, suitable for a cover slide.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_2_desafio",
+      "title": "Comunicação Manual Limita Seu Crescimento",
+      "summary": "Apresenta os desafios da comunicação manual, como perda de tempo, respostas lentas e erros humanos.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_3_solucao",
+      "title": "Automação Inteligente que Revoluciona Seu WhatsApp",
+      "summary": "Introduz a solução Zsender como um sistema SaaS completo com interface holográfica e envio simultâneo.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_4_interacao",
+      "title": "Tecnologia que Amplifica Sua Capacidade de Comunicação",
+      "summary": "Destaca a interação humana potencializada pela tecnologia, com interface touch e configuração simplificada.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_5_fluxos",
+      "title": "Múltiplas Conversas Gerenciadas Simultaneamente",
+      "summary": "Visualiza fluxos automatizados inteligentes com envio em massa e conexões de dados em tempo real.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_6_respostas",
+      "title": "Chatbot que Responde na Velocidade da Luz",
+      "summary": "Foca nas respostas instantâneas com IA, animações de digitação e indicadores visuais de automação.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_7_dashboard",
+      "title": "Visão 360° das Suas Automações em Tempo Real",
+      "summary": "Apresenta o dashboard de controle total com métricas, diagramas de fluxo e análise preditiva.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_8_beneficios",
+      "title": "Resultados Comprovados que Transformam Negócios",
+      "summary": "Lista os benefícios mensuráveis como redução de tempo, aumento de capacidade e ROI positivo.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_9_tecnologia",
+      "title": "Infraestrutura Robusta para Operações Críticas",
+      "summary": "Detalha a tecnologia de ponta confiável com arquitetura cloud, segurança e uptime garantido.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_10_casos_uso",
+      "title": "Soluções para Diversos Segmentos e Necessidades",
+      "summary": "Mostra casos de uso versáteis em e-commerce, atendimento, marketing, agendamentos e vendas.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_11_implementacao",
+      "title": "Implemente Automação Inteligente em Minutos",
+      "summary": "Explica como começar a transformação digital com onboarding simples e integração rápida.",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "slide_12_futuro",
+      "title": "Junte-se à Revolução da Automação Inteligente",
+      "summary": "Conclusão inspiradora sobre o futuro da comunicação com Zsender e convite para ação.",
+      "image_plan": "",
+      "slide_template_key": ""
+    }
+  ]
+}

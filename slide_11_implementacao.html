@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zsender - Implementação</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { overflow: hidden; font-family: 'Montserrat', sans-serif; }
+.slide-container {
+            width: 1280px;
+            height: 720px;
+            background: #02040A;
+            position: relative;
+            overflow: hidden;
+            color: #F0F0F0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 60px;
+        }
+/* Background Glow */
+        .bg-glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 100%, rgba(0, 200, 83, 0.1), transparent 60%);
+            z-index: 0;
+        }
+/* Header */
+        .header {
+            z-index: 10;
+            text-align: center;
+            margin-bottom: 80px;
+        }
+.header h2 {
+            font-size: 48px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+.header h2 span {
+            background: linear-gradient(90deg, #00C853, #1DE9B6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+.header p {
+            font-size: 20px;
+            color: #aaa;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+/* Timeline Container */
+        .timeline-container {
+            width: 1000px;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 80px;
+        }
+/* Connecting Line */
+        .timeline-line {
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(0, 200, 83, 0.2), #00C853, rgba(0, 200, 83, 0.2));
+            z-index: 0;
+        }
+/* Steps */
+        .step {
+            position: relative;
+            z-index: 1;
+            width: 280px;
+            text-align: center;
+            background: rgba(2, 4, 10, 0.8); /* Mask line behind text */
+            padding: 10px;
+        }
+.step-number {
+            width: 80px;
+            height: 80px;
+            background: #02040A;
+            border: 2px solid #00C853;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            font-weight: 800;
+            color: #00C853;
+            box-shadow: 0 0 20px rgba(0, 200, 83, 0.3);
+        }
+.step-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #F0F0F0;
+            margin-bottom: 10px;
+        }
+.step-desc {
+            font-size: 16px;
+            color: #ccc;
+            line-height: 1.4;
+        }
+/* CTA Box */
+        .cta-box {
+            z-index: 10;
+            background: linear-gradient(90deg, rgba(0, 176, 255, 0.1), rgba(0, 200, 83, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px 60px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            backdrop-filter: blur(10px);
+        }
+.cta-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+.cta-icon {
+            font-size: 24px;
+            color: #1DE9B6;
+        }
+.cta-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #F0F0F0;
+        }
+.divider {
+            width: 1px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+</style>
+</head>
+<body><div class="slide-container">
+        <div class="bg-glow"></div>
+<div class="header">
+            <h2>Implemente em <span>Minutos</span></h2>
+            <p>Comece sua transformação digital em 3 passos simples</p>
+        </div>
+<div class="timeline-container">
+            <div class="timeline-line"></div>
+<!-- Step 1 -->
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-title">Onboarding</div>
+                <div class="step-desc">Cadastro simplificado e configuração inicial guiada em menos de 5 minutos.</div>
+            </div>
+<!-- Step 2 -->
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-title">Integração</div>
+                <div class="step-desc">Conecte seu WhatsApp diretamente no Zsender painel instantaneamente via QR Code seguro.</div>
+            </div>
+<!-- Step 3 -->
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-title">Ativação</div>
+                <div class="step-desc">Escolha Ferramentas prontas e inicie suas automações imediatamente.</div>
+            </div>
+        </div>
+<div class="cta-box">
+            <div class="cta-item">
+                <i class="fas fa-gift cta-icon"></i>
+                <div class="cta-text">Teste Grátis&nbsp;</div>
+            </div>
+<div class="divider"></div>
+<div class="cta-item">
+                <i class="fas fa-graduation-cap cta-icon"></i>
+                <div class="cta-text">Treinamento Completo Incluído</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

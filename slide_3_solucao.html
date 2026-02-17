@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zsender - A Solução</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { overflow: hidden; font-family: 'Montserrat', sans-serif; }
+.slide-container {
+            width: 1280px;
+            height: 720px;
+            background: #02040A;
+            position: relative;
+            overflow: hidden;
+            color: #F0F0F0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px;
+        }
+/* Background Effects */
+        .bg-glow {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 200, 83, 0.05) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+/* Header */
+        .header {
+            z-index: 10;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+.header h2 {
+            font-size: 48px;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #1DE9B6, #00B0FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+.header p {
+            font-size: 22px;
+            color: #F0F0F0;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+/* Central Hub Layout */
+        .hub-container {
+            position: relative;
+            width: 1000px;
+            height: 450px;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+/* Central Core (Simulating the "System") */
+        .core {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(0, 200, 83, 0.05);
+            border: 2px solid rgba(0, 200, 83, 0.5);
+            box-shadow: 0 0 30px rgba(0, 200, 83, 0.2), inset 0 0 20px rgba(0, 200, 83, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+.core-icon {
+            font-size: 64px;
+            color: #00C853;
+            filter: drop-shadow(0 0 10px #00C853);
+        }
+.core-ring {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 1px dashed rgba(0, 176, 255, 0.3);
+            border-radius: 50%;
+            animation: spin 20s linear infinite;
+        }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+/* Feature Nodes */
+        .node {
+            position: absolute;
+            width: 280px;
+            padding: 20px;
+            background: rgba(2, 4, 10, 0.8);
+            border-left: 3px solid #00B0FF;
+            backdrop-filter: blur(5px);
+        }
+.node h3 {
+            font-size: 20px;
+            color: #1DE9B6;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+.node p {
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.4;
+        }
+/* Positioning Nodes */
+        .node-tl { top: 20px; left: 50px; text-align: right; border-left: none; border-right: 3px solid #00B0FF; }
+        .node-tr { top: 20px; right: 50px; }
+        .node-bl { bottom: 40px; left: 50px; text-align: right; border-left: none; border-right: 3px solid #00C853; }
+        .node-br { bottom: 40px; right: 50px; border-left: 3px solid #00C853; }
+/* Connecting Lines */
+        .connector {
+            position: absolute;
+            background: linear-gradient(90deg, rgba(0,176,255,0), rgba(0,176,255,0.5));
+            height: 1px;
+            z-index: 1;
+        }
+.conn-tl { width: 150px; top: 110px; left: 340px; transform: rotate(30deg); }
+        .conn-tr { width: 150px; top: 110px; right: 340px; transform: rotate(-30deg); background: linear-gradient(-90deg, rgba(0,176,255,0), rgba(0,176,255,0.5)); }
+        .conn-bl { width: 150px; bottom: 130px; left: 340px; transform: rotate(-30deg); background: linear-gradient(90deg, rgba(0,200,83,0), rgba(0,200,83,0.5)); }
+        .conn-br { width: 150px; bottom: 130px; right: 340px; transform: rotate(30deg); background: linear-gradient(-90deg, rgba(0,200,83,0), rgba(0,200,83,0.5)); }
+</style>
+</head>
+<body><div class="slide-container">
+        <div class="bg-glow"></div>
+<div class="header">
+            <h2>Automação Inteligente<br>que Revoluciona</h2>
+            <p>A solução completa para escalar seu atendimento no WhatsApp</p>
+        </div>
+<div class="hub-container">
+            <!-- Central Core -->
+            <div class="core">
+                <i class="fas fa-robot core-icon"></i>
+                <div class="core-ring"></div>
+            </div>
+<!-- Connectors -->
+            <div class="connector conn-tl"></div>
+            <div class="connector conn-tr"></div>
+            <div class="connector conn-bl"></div>
+            <div class="connector conn-br"></div>
+<!-- Feature Nodes -->
+            <div class="node node-tl">
+                <h3>Setup Completo</h3>
+                <p style="text-align: left;">Sempre disponível e atualizado para instalação.</p>
+            </div>
+<div class="node node-tr">
+                <h3>Interface Compacta</h3>
+                <p>Painel de controle intuitivo com design compacta e direto para gestão visual de dados.</p>
+            </div>
+<div class="node node-bl">
+                <h3>Envio Simultâneo</h3>
+                <p>Dispare mensagens personalizadas para milhares de contatos com um único clique.</p>
+            </div>
+<div class="node node-br">
+                <h3>Chatbot Inteligente</h3>
+                <p>Respostas automáticas contextuais que simulam interação humana natural.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zsender - O Desafio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { overflow: hidden; font-family: 'Montserrat', sans-serif; }
+        
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background: #02040A;
+            position: relative;
+            overflow: hidden;
+            color: #F0F0F0;
+            display: flex;
+            flex-direction: column;
+            padding-top: 60px;
+            padding-left: 80px;
+            padding-right: 80px;
+        }
+
+        /* Background Grid */
+        .bg-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 176, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 176, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+        }
+
+        /* Header */
+        .header {
+            z-index: 10;
+            margin-bottom: 60px;
+            border-left: 4px solid #00C853;
+            padding-left: 20px;
+        }
+
+        .header h2 {
+            font-size: 48px;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #F0F0F0, #00B0FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 24px;
+            color: #1DE9B6;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            z-index: 10;
+            width: 100%;
+        }
+
+        /* Stat Box Style */
+        .stat-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(0, 176, 255, 0.2);
+            padding: 30px;
+            position: relative;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            width: 20px;
+            height: 20px;
+            border-top: 2px solid #00C853;
+            border-left: 2px solid #00C853;
+        }
+
+        .stat-box::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            right: -1px;
+            width: 20px;
+            height: 20px;
+            border-bottom: 2px solid #00C853;
+            border-right: 2px solid #00C853;
+        }
+
+        .big-number {
+            font-size: 72px;
+            font-weight: 800;
+            color: #00B0FF;
+            line-height: 1;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(0, 176, 255, 0.4);
+        }
+
+        .stat-label {
+            font-size: 20px;
+            color: #F0F0F0;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .stat-desc {
+            font-size: 16px;
+            color: #aaa;
+            font-weight: 300;
+        }
+
+        /* Info Box Style */
+        .info-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 200, 83, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            color: #00C853;
+            font-size: 24px;
+            box-shadow: 0 0 15px rgba(0, 200, 83, 0.2);
+        }
+
+        .info-content h3 {
+            font-size: 22px;
+            color: #F0F0F0;
+            margin-bottom: 5px;
+        }
+
+        .info-content p {
+            font-size: 16px;
+            color: #ccc;
+            line-height: 1.4;
+        }
+
+        /* Decorative Bar */
+        .progress-container {
+            margin-top: 15px;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #00B0FF;
+            box-shadow: 0 0 10px #00B0FF;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="bg-grid"></div>
+
+        <div class="header">
+            <h2>Comunicação Manual<br>Limita Seu Crescimento</h2>
+            <p>O custo oculto da ineficiência no atendimento</p>
+        </div>
+
+        <div class="content-grid">
+            <!-- Stat 1 -->
+            <div class="stat-box">
+                <div class="big-number">40%</div>
+                <div class="stat-label">Tempo Produtivo Perdido</div>
+                <div class="stat-desc">Equipes gastam quase metade do dia gerenciando mensagens manualmente.</div>
+                <div class="progress-container">
+                    <div class="progress-bar" style="width: 40%;"></div>
+                </div>
+            </div>
+
+            <!-- Stat 2 -->
+            <div class="stat-box">
+                <div class="big-number">67%</div>
+                <div class="stat-label">Oportunidades Perdidas</div>
+                <div class="stat-desc">Clientes desistem da compra devido à demora na primeira resposta.</div>
+                <div class="progress-container">
+                    <div class="progress-bar" style="width: 67%; background: #FF5252; box-shadow: 0 0 10px #FF5252;"></div>
+                </div>
+            </div>
+
+            <!-- Info 1 -->
+            <div class="info-box">
+                <div class="icon-box">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="info-content">
+                    <h3>Escalabilidade Bloqueada</h3>
+                    <p>Impossível aumentar o volume de atendimentos sem aumentar proporcionalmente os custos com equipe.</p>
+                </div>
+            </div>
+
+            <!-- Info 2 -->
+            <div class="info-box">
+                <div class="icon-box">
+                    <i class="fas fa-user-times"></i>
+                </div>
+                <div class="info-content">
+                    <h3>Experiência Fragmentada</h3>
+                    <p>Erros humanos e falta de padronização comprometem a satisfação e fidelização do cliente.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

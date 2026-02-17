@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zsender - Tecnologia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { overflow: hidden; font-family: 'Montserrat', sans-serif; }
+        
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background: #02040A;
+            position: relative;
+            overflow: hidden;
+            color: #F0F0F0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px;
+        }
+
+        /* Background Circuitry */
+        .circuit-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 176, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 176, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 0;
+        }
+
+        /* Header */
+        .header {
+            z-index: 10;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h2 {
+            font-size: 48px;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #00B0FF, #00C853);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .header p {
+            font-size: 20px;
+            color: #F0F0F0;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        /* Main Layout */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 30px;
+            width: 1100px;
+            height: 450px;
+            z-index: 10;
+            position: relative;
+        }
+
+        /* Central Core */
+        .core-container {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .core-shield {
+            width: 200px;
+            height: 240px;
+            background: rgba(0, 200, 83, 0.05);
+            border: 2px solid #00C853;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 40px rgba(0, 200, 83, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .core-icon {
+            font-size: 80px;
+            color: #00C853;
+            filter: drop-shadow(0 0 15px #00C853);
+        }
+
+        .core-ring {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border: 1px dashed rgba(0, 176, 255, 0.3);
+            border-radius: 50%;
+            animation: spin 30s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Feature Cards */
+        .tech-card {
+            background: rgba(2, 4, 10, 0.8);
+            border: 1px solid rgba(0, 176, 255, 0.2);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 100%;
+            top: 0;
+            background: #00B0FF;
+        }
+
+        .card-left { text-align: right; padding-right: 25px; border-right: none; }
+        .card-left::before { right: 0; }
+        
+        .card-right { text-align: left; padding-left: 25px; border-left: none; }
+        .card-right::before { left: 0; }
+
+        .card-icon {
+            font-size: 28px;
+            color: #00B0FF;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #F0F0F0;
+            margin-bottom: 5px;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.4;
+        }
+
+        /* Connecting Lines */
+        .connector {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, #00B0FF, transparent);
+            z-index: 1;
+            opacity: 0.5;
+        }
+
+        /* Positioning Connectors */
+        .conn-tl { top: 25%; left: 35%; width: 15%; transform: rotate(15deg); }
+        .conn-bl { bottom: 25%; left: 35%; width: 15%; transform: rotate(-15deg); }
+        .conn-tr { top: 25%; right: 35%; width: 15%; transform: rotate(-15deg); background: linear-gradient(-90deg, #00B0FF, transparent); }
+        .conn-br { bottom: 25%; right: 35%; width: 15%; transform: rotate(15deg); background: linear-gradient(-90deg, #00B0FF, transparent); }
+
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="circuit-bg"></div>
+
+        <div class="header">
+            <h2>Infraestrutura Robusta</h2>
+            <p>Segurança e Performance para Operações Críticas</p>
+        </div>
+
+        <div class="tech-grid">
+            <!-- Left Side -->
+            <div class="tech-card card-left">
+                <div class="card-icon"><i class="fas fa-cloud"></i></div>
+                <div class="card-title">Arquitetura Cloud</div>
+                <div class="card-desc">Escalabilidade automática para suportar picos de tráfego sem instabilidade.</div>
+            </div>
+
+            <div class="tech-card card-left">
+                <div class="card-icon"><i class="fas fa-lock"></i></div>
+                <div class="card-title">Criptografia E2E</div>
+                <div class="card-desc">Proteção de ponta a ponta em todas as mensagens e dados sensíveis.</div>
+            </div>
+
+            <!-- Center Core -->
+            <div class="core-container">
+                <div class="core-ring"></div>
+                <div class="core-shield">
+                    <i class="fas fa-shield-alt core-icon"></i>
+                </div>
+                
+                <!-- Connectors -->
+                <div class="connector conn-tl"></div>
+                <div class="connector conn-bl"></div>
+                <div class="connector conn-tr"></div>
+                <div class="connector conn-br"></div>
+            </div>
+
+            <!-- Right Side -->
+            <div class="tech-card card-right">
+                <div class="card-icon"><i class="fas fa-server"></i></div>
+                <div class="card-title">Uptime 99.9%</div>
+                <div class="card-desc">Redundância global de servidores garantindo disponibilidade contínua.</div>
+            </div>
+
+            <div class="tech-card card-right">
+                <div class="card-icon"><i class="fas fa-file-contract"></i></div>
+                <div class="card-title">Conformidade LGPD</div>
+                <div class="card-desc">Total aderência às leis de proteção de dados e regulamentações.</div>
+            </div>
+        </div>
+
+        <!-- Bottom Center Feature (Optional, positioned absolutely) -->
+        <div style="position: absolute; bottom: 40px; display: flex; gap: 10px; align-items: center; color: #00C853; font-weight: 600; background: rgba(0,200,83,0.1); padding: 10px 20px; border-radius: 20px; border: 1px solid #00C853;">
+            <i class="fas fa-headset"></i> Suporte Técnico Especializado 24/7
+        </div>
+    </div>
+</body>
+</html>
